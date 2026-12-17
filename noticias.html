@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquivo de Notícias - SINASEFE Formosa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pagina-noticias { background: #fff; border-radius: 8px; padding: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid #b71c1c; max-width: 900px; margin: 0 auto; }
+        .lista-arquivo { display: flex; flex-direction: column; gap: 25px; margin-top: 30px; }
+        .item-arquivo { display: flex; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-left: 5px solid #b71c1c; transition: transform 0.2s; border: 1px solid #eee; }
+        .item-arquivo:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+        .item-arquivo img { width: 300px; height: auto; object-fit: cover; flex-shrink: 0; }
+        .item-arquivo .conteudo { padding: 25px 30px; display: flex; flex-direction: column; justify-content: center; }
+        .item-arquivo .data { font-size: 0.85rem; color: #777; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .item-arquivo h3 { font-size: 1.5rem; margin-bottom: 10px; color: #2c3e50; line-height: 1.3; }
+        .item-arquivo h3 a { color: #2c3e50; }
+        .item-arquivo h3 a:hover { color: #b71c1c; text-decoration: none; }
+        .item-arquivo p { font-size: 1.05rem; color: #555; margin-bottom: 15px; line-height: 1.6; }
+        .btn-ler-mais { color: #27ae60; font-weight: bold; font-size: 1rem; text-decoration: none; align-self: flex-start; }
+        .btn-ler-mais:hover { text-decoration: underline; }
+        @media (max-width: 768px) {
+            .pagina-noticias { padding: 20px; margin: 20px 10px; }
+            .item-arquivo { flex-direction: column; }
+            .item-arquivo img { width: 100%; height: 220px; }
+            .item-arquivo .conteudo { padding: 20px; }
+            .item-arquivo h3 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo"><img src="logo.png" alt="Logo SINASEFE Formosa"></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">O Sindicato ▼</a>
+                    <ul class="dropdown-content">
+                        <li><a href="institucional.html">Institucional</a></li>
+                        <li><a href="historia.html">História</a></li>
+                        <li class="dropdown-sub">
+                            <a href="diretoria.html">Diretoria</a>
+                            <ul class="dropdown-content-sub">
+                                <li><a href="diretoria.html">Diretoria Izabel Cristina Ortiz (2026/2028)</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a href="filiacao.html">Filie-se</a></li>
+                <li><a href="assedio.html">Combata o Assédio</a></li>
+                <li><a href="direitos.html">Direitos</a></li>
+                <li><a href="convenios.html">Convênios</a></li>
+                <li><a href="documentos.html">Documentos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="display: block; max-width: 1000px; margin: 40px auto;">
+        <div class="pagina-noticias">
+            <h2 style="color: #b71c1c; font-size: 2.2rem; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 10px;">Arquivo de Notícias</h2>
+            <p style="color: #666; font-size: 1.1rem;">Acompanhe o histórico de comunicados, eventos e lutas do SINASEFE Formosa.</p>
+
+            <div class="lista-arquivo">
+
+                <article class="item-arquivo">
+                    <img src="img/saojose-comunicado.jpg" alt="Desconto Colégio São José">
+                    <div class="conteudo">
+                        <span class="data">Dezembro de 2026</span>
+                        <h3><a href="noticias/noticia-saojose.html">SINASEFE Formosa garante 15% de desconto no Colégio São José</a></h3>
+                        <p>Diretoria Izabel Cristina Ortiz negociou o benefício válido para matriculados e novas matrículas em 2027. Adesão até 31/12/2026.</p>
+                        <a href="noticias/noticia-saojose.html" class="btn-ler-mais">Ler notícia completa →</a>
+                    </div>
+                </article>
+
+                <article class="item-arquivo">
+                    <img src="img/manifesto.jpg" alt="Manifesto">
+                    <div class="conteudo">
+                        <span class="data">Outubro de 2026</span>
+                        <h3><a href="noticias/noticia-manifesto.html">SINASEFE Formosa divulga manifesto público em repúdio ao atraso salarial</a></h3>
+                        <p>Entidade declara irrestrita solidariedade ao funcionalismo municipal de Formosa e cobra medidas da Câmara de Vereadores.</p>
+                        <a href="noticias/noticia-manifesto.html" class="btn-ler-mais">Ler notícia completa →</a>
+                    </div>
+                </article>
+
+                <article class="item-arquivo">
+                    <img src="img/encontro.jpg" alt="Encontro Sindical">
+                    <div class="conteudo">
+                        <span class="data">27 de Outubro de 2026</span>
+                        <h3><a href="noticias/noticia-encontro.html">Em parceria com o Sintef-GO, SINASEFE Formosa promove encontro sindical</a></h3>
+                        <p>Atividade reuniu cerca de 50 participantes para debater conjuntura, carreiras e defesa da educação federal.</p>
+                        <a href="noticias/noticia-encontro.html" class="btn-ler-mais">Ler notícia completa →</a>
+                    </div>
+                </article>
+
+                <article class="item-arquivo">
+                    <img src="img/feijoada.jpg" alt="Feijoada">
+                    <div class="conteudo">
+                        <span class="data">27 de Outubro de 2026</span>
+                        <h3><a href="noticias/noticia-feijoada.html">SINASEFE celebra o Dia do Servidor Público com feijoada de confraternização</a></h3>
+                        <p>Momento de integração e reconhecimento reuniu docentes e técnicos no Bloco Tecnológico do IFG.</p>
+                        <a href="noticias/noticia-feijoada.html" class="btn-ler-mais">Ler notícia completa →</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <h3>SINASEFE - Seção Sindical Formosa</h3>
+        <p style="font-size: 1.05rem; font-weight: bold; color: #ffd700; margin: 10px 0;">Em defesa da educação pública e de quem a constrói!</p>
+        <p style="font-size: 0.95rem; color: #ddd; margin-bottom: 5px;">Rua 64, esquina com a Rua 11, s/n, Parque Lago, CEP 73813-816</p>
+        <p style="font-size: 0.95rem; color: #ddd; margin-bottom: 15px;">Formosa - Goiás | Atendimento aos Filiados</p>
+        <p style="font-weight: bold; color: #fff; margin-bottom: 5px;">E-mail: sinasefesecaoformosa@gmail.com</p>
+        <p style="font-weight: bold; color: #fff; margin-bottom: 15px;">Instagram: <a href="https://www.instagram.com/sinasefeformosa/" target="_blank" style="color: #ffd700; text-decoration: underline;">@sinasefeformosa</a></p>
+        <p style="font-size: 0.8rem; color: #aaa;">© 2026 SINASEFE Formosa.</p>
+    </footer>
+</body>
+</html>

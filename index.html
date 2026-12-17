@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINASEFE Formosa - Portal do Servidor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .carrossel-container { position: relative; max-width: 100%; margin-bottom: 40px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); background: #000; }
+        .slide { display: none; position: relative; }
+        .slide img { width: 100%; height: 450px; object-fit: cover; opacity: 0.7; vertical-align: middle; }
+        .slide-texto { position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px 30px 30px 30px; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); color: #fff; }
+        .slide-texto .tag { background: #27ae60; color: #fff; padding: 4px 10px; font-size: 0.8rem; font-weight: bold; border-radius: 4px; text-transform: uppercase; display: inline-block; margin-bottom: 10px; }
+        .slide-texto h2 { font-size: 1.8rem; margin-bottom: 10px; line-height: 1.2; }
+        .slide-texto p { font-size: 1rem; max-width: 800px; }
+        .fade { animation-name: fade; animation-duration: 1.5s; }
+        @keyframes fade { from {opacity: .4} to {opacity: 1} }
+        .prev, .next { cursor: pointer; position: absolute; top: 50%; width: auto; margin-top: -22px; padding: 16px; color: white; font-weight: bold; font-size: 24px; transition: 0.3s ease; border-radius: 0 3px 3px 0; user-select: none; background-color: rgba(0,0,0,0.3); border: none; transform: translateY(-50%); }
+        .next { right: 0; border-radius: 3px 0 0 3px; }
+        .prev:hover, .next:hover { background-color: rgba(183, 28, 28, 0.9); }
+        .dots-container { text-align: center; position: absolute; bottom: 15px; width: 100%; z-index: 10; }
+        .dot { cursor: pointer; height: 12px; width: 12px; margin: 0 5px; background-color: #bbb; border-radius: 50%; display: inline-block; transition: background-color 0.6s ease; }
+        .dot.active, .dot:hover { background-color: #b71c1c; }
+
+        .widget-lateral { background: #fff; border-radius: 8px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid #006633; }
+        .widget-lateral h4 { color: #c0392b; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+        .atalho-item { display: flex; align-items: center; background-color: #f8f9fa; padding: 15px; border-left: 4px solid #2c3e50; border-radius: 4px; margin-bottom: 15px; text-decoration: none; transition: 0.2s; }
+        .atalho-item:last-child { margin-bottom: 0; }
+        .atalho-item:hover { background-color: #e9ecef; border-left-color: #c0392b; text-decoration: none; }
+        .atalho-icone { font-size: 1.8rem; margin-right: 15px; width: 35px; text-align: center; }
+        .atalho-texto strong { display: block; color: #2c3e50; font-size: 1.05rem; margin-bottom: 2px; }
+        .atalho-texto span { display: block; color: #6c757d; font-size: 0.85rem; }
+        .contato-widget p { font-size: 1rem; color: #555; margin-bottom: 20px; line-height: 1.5; }
+        .contato-widget strong { color: #2c3e50; }
+        .btn-email { display: block; background-color: #006633; color: #fff; text-align: center; padding: 14px; border-radius: 4px; font-weight: bold; font-size: 1rem; text-transform: uppercase; text-decoration: none; transition: 0.2s; }
+        .btn-email:hover { background-color: #004d26; color: #fff; text-decoration: none; }
+
+        .titulo-secao { color: #2c3e50; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        .lista-noticias-vertical { display: flex; flex-direction: column; gap: 20px; }
+        .item-noticia { display: flex; gap: 20px; background: #fff; border-radius: 8px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); transition: transform 0.2s; }
+        .item-noticia:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .item-noticia img { width: 160px; height: 120px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+        .item-noticia .info { display: flex; flex-direction: column; justify-content: center; }
+        .item-noticia .data { font-size: 0.75rem; color: #888; text-transform: uppercase; margin-bottom: 5px; font-weight: 600; }
+        .item-noticia h3 { font-size: 1.1rem; line-height: 1.4; margin-bottom: 5px; }
+        .item-noticia h3 a { color: #2c3e50; }
+        .item-noticia h3 a:hover { color: #b71c1c; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .slide img { height: 300px; }
+            .slide-texto h2 { font-size: 1.4rem; }
+            .slide-texto p { font-size: 0.9rem; }
+            .item-noticia { flex-direction: column; }
+            .item-noticia img { width: 100%; height: 200px; }
+            .titulo-secao { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="logo"><img src="logo.png" alt="Logo SINASEFE Formosa"></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="ativo">Início</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">O Sindicato ▼</a>
+                    <ul class="dropdown-content">
+                        <li><a href="institucional.html">Institucional</a></li>
+                        <li><a href="historia.html">História</a></li>
+                        <li class="dropdown-sub">
+                            <a href="diretoria.html">Diretoria</a>
+                            <ul class="dropdown-content-sub">
+                                <li><a href="diretoria.html">Diretoria Izabel Cristina Ortiz (2026/2028)</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><a href="filiacao.html">Filie-se</a></li>
+                <li><a href="assedio.html">Combata o Assédio</a></li>
+                <li><a href="direitos.html">Direitos</a></li>
+                <li><a href="convenios.html">Convênios</a></li>
+                <li><a href="documentos.html">Documentos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="coluna-esquerda">
+
+            <!-- CARROSSEL -->
+            <div class="carrossel-container">
+                <div class="slide fade">
+                    <img src="img/saojose-comunicado.jpg" alt="Desconto Colégio São José">
+                    <div class="slide-texto">
+                        <span class="tag" style="background: #e65100;">Convênio</span>
+                        <h2><a href="noticias/noticia-saojose.html" style="color: #fff; text-decoration: none;">SINASEFE Formosa garante 15% de desconto no Colégio São José</a></h2>
+                        <p>Diretoria Izabel Cristina Ortiz negociou o benefício para servidores do IFG – Formosa. Adesão até 31/12/2026.</p>
+                    </div>
+                </div>
+                <div class="slide fade">
+                    <img src="img/manifesto.jpg" alt="Manifesto Público">
+                    <div class="slide-texto">
+                        <span class="tag" style="background: #b71c1c;">Nota Oficial</span>
+                        <h2><a href="noticias/noticia-manifesto.html" style="color: #fff; text-decoration: none;">SINASEFE Formosa divulga manifesto público em repúdio ao atraso salarial</a></h2>
+                        <p>Entidade declara apoio aos servidores municipais e cobra medidas enérgicas da Câmara de Vereadores.</p>
+                    </div>
+                </div>
+                <div class="slide fade">
+                    <img src="img/encontro.jpg" alt="Encontro Sindical">
+                    <div class="slide-texto">
+                        <span class="tag">Evento</span>
+                        <h2><a href="noticias/noticia-encontro.html" style="color: #fff; text-decoration: none;">Em parceria com o Sintef-GO, SINASEFE Formosa promove encontro sindical</a></h2>
+                        <p>Atividade reuniu cerca de 50 participantes para debater conjuntura, carreiras e defesa da educação federal.</p>
+                    </div>
+                </div>
+                <div class="slide fade">
+                    <img src="img/feijoada.jpg" alt="Confraternização">
+                    <div class="slide-texto">
+                        <span class="tag" style="background: #2c3e50;">Confraternização</span>
+                        <h2><a href="noticias/noticia-feijoada.html" style="color: #fff; text-decoration: none;">SINASEFE celebra o Dia do Servidor Público com feijoada</a></h2>
+                        <p>Momento de integração e reconhecimento reuniu docentes e técnicos no Bloco Tecnológico.</p>
+                    </div>
+                </div>
+                <button class="prev" onclick="mudarSlide(-1)">&#10094;</button>
+                <button class="next" onclick="mudarSlide(1)">&#10095;</button>
+                <div class="dots-container">
+                    <span class="dot" onclick="irParaSlide(1)"></span>
+                    <span class="dot" onclick="irParaSlide(2)"></span>
+                    <span class="dot" onclick="irParaSlide(3)"></span>
+                    <span class="dot" onclick="irParaSlide(4)"></span>
+                </div>
+            </div>
+
+            <!-- ÚLTIMAS NOTÍCIAS -->
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #b71c1c; padding-bottom: 10px; margin-bottom: 20px;">
+                <h3 class="titulo-secao">Últimas Notícias</h3>
+                <a href="noticias.html" style="color: #b71c1c; font-weight: bold; font-size: 0.9rem; text-decoration: none;">Ver todas as notícias →</a>
+            </div>
+
+            <div class="lista-noticias-vertical">
+                <article class="item-noticia">
+                    <img src="img/saojose-comunicado.jpg" alt="Desconto Colégio São José">
+                    <div class="info">
+                        <span class="data">Dezembro de 2026</span>
+                        <h3><a href="noticias/noticia-saojose.html">SINASEFE Formosa garante 15% de desconto no Colégio São José</a></h3>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 5px;">Benefício para servidores do IFG – Formosa, válido para matriculados e novas matrículas em 2027.</p>
+                    </div>
+                </article>
+                <article class="item-noticia">
+                    <img src="img/manifesto.jpg" alt="Manifesto">
+                    <div class="info">
+                        <span class="data">Outubro de 2026</span>
+                        <h3><a href="noticias/noticia-manifesto.html">SINASEFE Formosa divulga manifesto público em repúdio ao atraso salarial</a></h3>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 5px;">Entidade declara irrestrita solidariedade ao funcionalismo municipal de Formosa.</p>
+                    </div>
+                </article>
+                <article class="item-noticia">
+                    <img src="img/encontro.jpg" alt="Encontro">
+                    <div class="info">
+                        <span class="data">27 de Outubro de 2026</span>
+                        <h3><a href="noticias/noticia-encontro.html">SINASEFE Formosa promove encontro sindical sobre conjuntura e carreiras</a></h3>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 5px;">Atividade em parceria com o Sintef-GO reuniu servidores e estudantes no IFG.</p>
+                    </div>
+                </article>
+                <article class="item-noticia">
+                    <img src="img/feijoada.jpg" alt="Feijoada">
+                    <div class="info">
+                        <span class="data">27 de Outubro de 2026</span>
+                        <h3><a href="noticias/noticia-feijoada.html">SINASEFE celebra o Dia do Servidor Público com feijoada</a></h3>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 5px;">Iniciativa proporcionou momento de integração e reconhecimento aos trabalhadores.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <aside class="coluna-direita">
+            <div class="widget-lateral">
+                <h4>Acesso Rápido</h4>
+                <a href="filiacao.html" class="atalho-item">
+                    <div class="atalho-icone">📄</div>
+                    <div class="atalho-texto"><strong>Ficha de Filiação</strong><span>Filie-se ao sindicato</span></div>
+                </a>
+                <a href="assedio.html" class="atalho-item">
+                    <div class="atalho-icone">🛡️</div>
+                    <div class="atalho-texto"><strong>Canal de Assédio</strong><span>Acolhimento e orientação</span></div>
+                </a>
+                <a href="documentos.html" class="atalho-item">
+                    <div class="atalho-icone">📚</div>
+                    <div class="atalho-texto"><strong>Documentos</strong><span>Atas, editais e cartilhas</span></div>
+                </a>
+            </div>
+
+            <div class="widget-lateral contato-widget">
+                <h4>Fale Conosco</h4>
+                <p><strong>E-mail oficial:</strong><br> sinasefesecaoformosa@gmail.com</p>
+                <a href="mailto:sinasefesecaoformosa@gmail.com" class="btn-email">Enviar E-mail</a>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <h3>SINASEFE - Seção Sindical Formosa</h3>
+        <p style="font-size: 1.05rem; font-weight: bold; color: #ffd700; margin: 10px 0;">Em defesa da educação pública e de quem a constrói!</p>
+        <p style="font-size: 0.95rem; color: #ddd; margin-bottom: 5px;">Rua 64, esquina com a Rua 11, s/n, Parque Lago, CEP 73813-816</p>
+        <p style="font-size: 0.95rem; color: #ddd; margin-bottom: 15px;">Formosa - Goiás | Atendimento aos Filiados</p>
+        <p style="font-weight: bold; color: #fff; margin-bottom: 5px;">E-mail: sinasefesecaoformosa@gmail.com</p>
+        <p style="font-weight: bold; color: #fff; margin-bottom: 15px;">Instagram: <a href="https://www.instagram.com/sinasefeformosa/" target="_blank" style="color: #ffd700; text-decoration: underline;">@sinasefeformosa</a></p>
+        <p style="font-size: 0.8rem; color: #aaa;">© 2026 SINASEFE Formosa.</p>
+    </footer>
+
+    <script>
+        let slideIndex = 1; let slideInterval;
+        function mostrarSlide(n) { let i; let slides = document.getElementsByClassName("slide"); let dots = document.getElementsByClassName("dot"); if (n > slides.length) {slideIndex = 1} if (n < 1) {slideIndex = slides.length} for (i = 0; i < slides.length; i++) {slides[i].style.display = "none";} for (i = 0; i < dots.length; i++) {dots[i].className = dots[i].className.replace(" active", "");} slides[slideIndex-1].style.display = "block"; dots[slideIndex-1].className += " active"; }
+        function mudarSlide(n) { mostrarSlide(slideIndex += n); reiniciarIntervalo(); }
+        function irParaSlide(n) { mostrarSlide(slideIndex = n); reiniciarIntervalo(); }
+        function iniciarIntervalo() { slideInterval = setInterval(function() { slideIndex++; mostrarSlide(slideIndex); }, 6000); }
+        function reiniciarIntervalo() { clearInterval(slideInterval); iniciarIntervalo(); }
+        mostrarSlide(slideIndex); iniciarIntervalo();
+    </script>
+</body>
+</html>

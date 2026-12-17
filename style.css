@@ -1,0 +1,105 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: #f4f6f8; color: #333; line-height: 1.6; }
+a { text-decoration: none; color: #c0392b; transition: 0.2s; }
+a:hover { color: #27ae60; text-decoration: underline; }
+
+/* CABEÇALHO VERMELHO UNIFORME */
+header { background-color: #b71c1c; color: #fff; padding: 20px 5%; border-bottom: 4px solid #27ae60; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: relative; z-index: 1000; }
+.header-top { display: flex; justify-content: center; align-items: center; margin-bottom: 15px; min-height: 60px; }
+.logo img { max-height: 60px; width: auto; max-width: 100%; display: block; }
+
+/* MENU HORIZONTAL */
+nav ul { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; align-items: center; }
+nav a { color: #fff; font-weight: 500; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 8px 12px; border-radius: 4px; display: block; outline: none; }
+nav a:hover, nav a.ativo, .dropdown:hover .dropbtn { background-color: #27ae60; color: #fff; text-decoration: none; }
+
+/* MENU SUSPENSO PRINCIPAL (O SINDICATO) */
+.dropdown { position: relative; display: inline-block; outline: none; }
+.dropdown-content {
+    display: none; position: absolute; background-color: #fff; min-width: 220px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 100;
+    border-radius: 4px; border-top: 4px solid #27ae60; margin-top: 5px; left: 0;
+}
+.dropdown:hover > .dropdown-content { display: block; }
+.dropdown-content > li { display: block; }
+.dropdown-content > li > a {
+    color: #2c3e50; padding: 12px 16px; text-decoration: none; display: flex;
+    justify-content: space-between; align-items: center;
+    text-transform: none; font-size: 0.95rem; font-weight: 500; border-bottom: 1px solid #eee;
+}
+.dropdown-content > li > a:hover { background-color: #f1f1f1; color: #b71c1c; }
+
+/* SUB-MENU (DIRETORIA) */
+.dropdown-sub { position: relative; }
+.dropdown-sub > a::after { content: "◀"; font-size: 0.7rem; color: #b71c1c; }
+.dropdown-content-sub {
+    display: none; position: absolute; right: 100%; top: 0;
+    background-color: #fff; min-width: 280px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 101;
+    border-radius: 4px; border-top: 4px solid #b71c1c; margin-right: 5px;
+}
+.dropdown-sub:hover .dropdown-content-sub { display: block; }
+.dropdown-content-sub a {
+    color: #2c3e50; padding: 12px 16px; display: block; text-transform: none;
+    font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid #eee;
+}
+.dropdown-content-sub a:hover { background-color: #f1f1f1; color: #b71c1c; text-decoration: none; }
+
+/* BANNER */
+.hero { background: linear-gradient(135deg, rgba(183, 28, 28, 0.9) 0%, rgba(39, 174, 96, 0.85) 100%), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover; color: #fff; text-align: center; padding: 80px 20px; }
+.hero h2 { font-size: 2.5rem; margin-bottom: 15px; }
+.hero p { font-size: 1.15rem; max-width: 800px; margin: 0 auto 30px auto; }
+.btn-filiar { background-color: #27ae60; color: #fff; padding: 14px 32px; border-radius: 5px; font-weight: 600; display: inline-block; text-transform: uppercase; border: none; transition: 0.2s; }
+.btn-filiar:hover { background-color: #219150; transform: translateY(-2px); text-decoration: none; color: #fff; }
+
+/* CONTEÚDO GERAL */
+.container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+.pagina-conteudo { grid-column: 1 / -1; background: #fff; border-radius: 8px; padding: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid #b71c1c; }
+.pagina-conteudo h2 { color: #b71c1c; margin-bottom: 25px; font-size: 2rem; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+.pagina-conteudo p { margin-bottom: 15px; font-size: 1.1rem; color: #444; }
+
+/* RODAPÉ */
+footer { background-color: #222; color: #fff; text-align: center; padding: 40px 20px; margin-top: 50px; border-top: 4px solid #b71c1c; }
+footer h3 { color: #fff; margin-bottom: 10px; }
+footer p { font-size: 0.9rem; color: #aaa; margin-bottom: 8px; }
+
+/* CARDS DE CONVÊNIO */
+.card-convenio { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.card-convenio-logo { flex: 1 1 100%; max-width: 300px; margin: 0 auto; text-align: center; }
+.card-convenio-logo img { max-width: 100%; height: auto; max-height: 150px; object-fit: contain; }
+.card-convenio-texto { flex: 1 1 100%; }
+.card-convenio-texto h3 { font-size: 1.4rem; margin-bottom: 15px; }
+.card-convenio-texto p { font-size: 1rem; color: #444; line-height: 1.7; margin-bottom: 15px; }
+.card-convenio-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* CARDS DE DIREITOS E ASSÉDIO */
+.card-direito { background: #fff; border-radius: 12px; padding: 30px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 6px solid #b71c1c; }
+.card-direito h3 { color: #b71c1c; font-size: 1.6rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+.texto-explicativo { font-size: 1.05rem; color: #444; line-height: 1.7; margin-bottom: 20px; }
+.destaque-verde { background-color: #e8f5e9; padding: 20px; border-radius: 8px; border-left: 4px solid #27ae60; margin-top: 20px; font-size: 1rem; color: #1b5e20; line-height: 1.6; }
+.biblioteca-legal { background-color: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px dashed #ccc; margin-top: 20px; }
+.biblioteca-legal h4 { color: #2c3e50; margin-bottom: 10px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+.biblioteca-legal ul { list-style: none; padding-left: 0; }
+.biblioteca-legal li { margin-bottom: 10px; font-size: 0.95rem; position: relative; padding-left: 20px; }
+.biblioteca-legal li::before { content: "📄"; position: absolute; left: 0; font-size: 0.9rem; }
+.biblioteca-legal a { color: #c0392b; font-weight: 600; text-decoration: none; }
+.biblioteca-legal a:hover { text-decoration: underline; }
+
+/* CELULAR */
+@media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; margin: 20px auto; padding: 0 10px; }
+    .hero h2 { font-size: 1.8rem; }
+    .hero p { font-size: 1rem; }
+    .logo img { max-height: 40px; }
+    nav ul { gap: 8px; }
+    nav a { font-size: 0.85rem; padding: 4px 8px; }
+    .pagina-conteudo { padding: 20px 15px; }
+    .pagina-conteudo h2 { font-size: 1.5rem; }
+
+    .dropdown-content { position: static; box-shadow: none; background-color: #9e1414; border: none; width: 100%; }
+    .dropdown-content > li > a { color: #fff; border-bottom: 1px solid #ccc; }
+    .dropdown-content > li > a:hover { color: #ffd700; background-color: #7a0e0e; }
+
+    .dropdown-content-sub { position: static; box-shadow: none; background-color: #7a0e0e; border: none; width: 100%; padding-left: 15px; margin-right: 0; }
+    .dropdown-sub > a::after { content: "▼"; color: #ffd700; }
+    .dropdown-content-sub a { color: #ffd700; border-bottom: 1px solid #ccc; }
+}
